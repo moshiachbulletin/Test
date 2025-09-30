@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chanukah Mivtzoyim Toronto 5786</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('CHANUKAH-TANK-MUSIC.png') no-repeat center top;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+    }
+    header h1 {
+      background: yellow;
+      color: black;
+      display: inline-block;
+      padding: 10px 20px;
+      font-size: 32px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .dedications {
+      margin: 40px auto;
+      max-width: 900px;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .section-title {
+      background: yellow;
+      color: black;
+      font-weight: bold;
+      font-size: 24px;
+      margin: 20px auto;
+      padding: 10px;
+      display: inline-block;
+      border-radius: 5px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid yellow;
+      border-radius: 8px;
+      padding: 15px;
+      width: 200px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: yellow;
+    }
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .available {
+      color: lightgreen;
+      font-weight: bold;
+    }
+    .taken {
+      color: red;
+      font-weight: bold;
+    }
+    .btn {
+      background: yellow;
+      color: black;
+      padding: 8px 12px;
+      display: inline-block;
+      margin-top: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Chanukah Mivtzoyim Toronto 5786</h1>
+  </header>
+
+  <section class="dedications">
+    <div class="section-title">Chanukah Guides</div>
+    <div class="grid" id="guides"></div>
+
+    <div class="section-title">Chanukah Kits</div>
+    <div class="grid" id="kits"></div>
+
+    <div class="section-title">Mitzvah Tank</div>
+    <div class="grid" id="tank"></div>
+  </section>
+
+  <script>
+    // CONFIG
+    const googleSheetCSV = "PLACEHOLDER-SHEET-LINK"; // link to published Google Sheet CSV
+    const formLink = "PLACEHOLDER-FORM-LINK"; // link to Google Form
+
+    // DEDICATION TIERS
+    const guides = [
+      {name: "10 Guides", price: "$18"},
+      {name: "18 Guides", price: "$54"},
+      {name: "50 Guides", price: "$90"},
+      {name: "100 Guides", price: "$180"},
+      {name: "250 Guides", price: "$360"},
+      {name: "500 Guides", price: "$720"}
+    ];
+    const kits = [
+      {name: "1 Jew", price: "$18"},
+      {name: "10 Jews", price: "$180"},
+      {name: "25 Jews", price: "$360"},
+      {name: "50 Jews", price: "$720"},
+      {name: "100 Jews", price: "$1,000"},
+      {name: "500 Jews", price: "$1,800"}
+    ];
+    const tank = [
+      {name: "Sponsor 1 Day", price: "$770"},
+      {name: "Sponsor All Days", price: "$3600"}
+    ];
+
+    // Build cards
+    function buildCards(data, containerId) {
+      const container = document.getElementById(containerId);
+      data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${item.name}</h3>
+          <p>${item.price}</p>
+          <p class="available">Available</p>
+          <a href="${formLink}" class="btn">Dedicate</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    buildCards(guides, "guides");
+    buildCards(kits, "kits");
+    buildCards(tank, "tank");
+
+    // (Optional) You can add fetch from Google Sheet CSV to update statuses (Available / Taken)
+  </script>
+</body>
+</html>
